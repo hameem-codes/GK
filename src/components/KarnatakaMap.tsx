@@ -115,11 +115,25 @@ export function KarnatakaMap({
 
   useEffect(() => {
     const map = mapRef.current
-    if (!map || !selectedId) return
-    const selected = projects.find((p) => p.id === selectedId)
-    if (selected) {
-      map.panTo([selected.latitude, selected.longitude], { animate: true })
-    }
+    if (!map) return
+
+    // Re-measure container width when the detail panel opens/closes
+    const timer = window.setTimeout(() => {
+      map.invalidateSize({ animate: false })
+      if (!selectedId) {
+        map.flyTo([13.9, 76.6], 7, { duration: 0.9, easeLinearity: 0.25 })
+        return
+      }
+      const selected = projects.find((p) => p.id === selectedId)
+      if (selected) {
+        map.flyTo([selected.latitude, selected.longitude], 11, {
+          duration: 1.1,
+          easeLinearity: 0.25,
+        })
+      }
+    }, 80)
+
+    return () => window.clearTimeout(timer)
   }, [selectedId, projects])
 
   return (
