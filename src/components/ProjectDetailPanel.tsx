@@ -5,14 +5,19 @@ import {
   ChevronLeft,
   ChevronRight,
   MapPin,
+  X,
 } from 'lucide-react'
 import type { ProjectRecord } from '../data/projects'
 
 interface ProjectDetailPanelProps {
   project: ProjectRecord | null
+  onClose?: () => void
 }
 
-export function ProjectDetailPanel({ project }: ProjectDetailPanelProps) {
+export function ProjectDetailPanel({
+  project,
+  onClose,
+}: ProjectDetailPanelProps) {
   const [imageIndex, setImageIndex] = useState(0)
 
   if (!project) {
@@ -46,6 +51,17 @@ export function ProjectDetailPanel({ project }: ProjectDetailPanelProps) {
             <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
             <span>{project.completionStatus}</span>
           </span>
+
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close project details"
+              className="absolute left-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-[#261D17] shadow hover:bg-white"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
 
           {project.images.length > 1 && (
             <>

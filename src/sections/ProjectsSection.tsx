@@ -21,9 +21,7 @@ export function ProjectsSection() {
   const [serviceFilter, setServiceFilter] = useState<ServiceFilter>('All')
   const [industryFilter, setIndustryFilter] = useState<IndustryFilter>('All')
   const [searchQuery, setSearchQuery] = useState('')
-  const [selectedId, setSelectedId] = useState<string | null>(
-    projects[0]?.id ?? null,
-  )
+  const [selectedId, setSelectedId] = useState<string | null>(null)
   const prefersReducedMotion = Boolean(useReducedMotion())
 
   const filteredProjects = useMemo(() => {
@@ -43,10 +41,9 @@ export function ProjectsSection() {
     })
   }, [serviceFilter, industryFilter, searchQuery])
 
-  const activeProject =
-    filteredProjects.find((p) => p.id === selectedId) ??
-    filteredProjects[0] ??
-    null
+  const activeProject = selectedId
+    ? filteredProjects.find((p) => p.id === selectedId) ?? null
+    : null
 
   const handleClearAll = () => {
     setServiceFilter('All')
@@ -108,9 +105,9 @@ export function ProjectsSection() {
           />
         </div>
 
-        {/* Map + Project List + Detail Panel */}
+        {/* Map + Project List + Contextual Detail Panel */}
         <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch">
-          <div className="lg:col-span-5">
+          <div className={activeProject ? 'lg:col-span-5' : 'lg:col-span-7'}>
             <Suspense
               fallback={
                 <div className="flex h-[420px] w-full items-center justify-center rounded-2xl border border-[#261D17]/10 bg-[#EDE6DC] font-sans text-xs font-medium uppercase tracking-[0.14em] text-[#786D65] sm:h-[480px] lg:h-[510px]">
@@ -126,7 +123,7 @@ export function ProjectsSection() {
             </Suspense>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className={activeProject ? 'lg:col-span-3' : 'lg:col-span-5'}>
             <ProjectList
               projects={filteredProjects}
               selectedId={activeProject?.id ?? null}
@@ -134,9 +131,14 @@ export function ProjectsSection() {
             />
           </div>
 
-          <div className="lg:col-span-4">
-            <ProjectDetailPanel project={activeProject} />
-          </div>
+          {activeProject && (
+            <div className="lg:col-span-4">
+              <ProjectDetailPanel
+                project={activeProject}
+                onClose={() => setSelectedId(null)}
+              />
+            </div>
+          )}
         </div>
       </div>
     </motion.section>
