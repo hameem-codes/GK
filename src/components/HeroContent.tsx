@@ -3,10 +3,6 @@ import { HeroActions } from './HeroActions'
 export function HeroContent() {
   return (
     <div className="hero-content">
-      <p className="hero-eyebrow">
-        <span className="eyebrow-square" aria-hidden="true" />
-        ELECTRONIC WEIGHBRIDGE SOLUTIONS
-      </p>
       <h1>
         Precision weighing.
         <br />
